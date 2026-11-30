@@ -9,7 +9,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..500;1,6..72,200..400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,200..500;1,6..72,200..400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 
 <style>
 /* ───────────────────────────────────────────────────────────
@@ -722,6 +722,126 @@ h2{font-size:clamp(1.75rem,3.3vw,3rem);margin:14px 0 0}
   --rsans:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
   --rmono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
+
+/* ══ shots — real screens of the app, and the grid that carries them ══
+   Every image in here is an unretouched screencap of the shipped app
+   (mobile.htma) running the example "John Doe" record. Nothing is mocked,
+   redrawn or retouched. The only crop is off the Android status bar and the
+   app's own tab bar. */
+.rsplit{display:grid;gap:clamp(30px,3.6vw,60px)}
+@media(min-width:980px){
+  .rsplit{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start}
+  .rsplit--flip .rsplit__copy{order:2}
+  .rsplit--flip .rsplit__shots{order:1}
+}
+.rsplit__copy,.rsplit__shots{min-width:0}
+
+.rshots{display:grid;gap:clamp(16px,1.8vw,24px);align-items:start}
+/* minmax(0,1fr) not 1fr: the images are 720px wide, and a bare 1fr floors
+   the column at its min-content width, which pushes the third phone off the
+   right edge of the page. */
+@media(min-width:620px){.rshots{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.rshot{margin:0;display:grid;gap:10px;justify-items:start;align-content:start;min-width:0}
+.rshots .rshot--lead{grid-column:1/-1;width:min(330px,100%);justify-self:center}
+.rshots .rshot--band{grid-column:1/-1;width:min(560px,100%);justify-self:center}
+.rshot--wide{grid-column:1/-1;width:100%}
+.rshot__frame{
+  display:block;width:100%;border-radius:22px;overflow:hidden;background:#FFFDF8;
+  border:1px solid var(--rule-strong);
+  box-shadow:0 24px 50px -32px rgba(20,18,16,.55),0 1px 3px rgba(20,18,16,.07);
+}
+.rshot img{display:block;width:100%;height:auto}
+.rshot__cap{
+  font-family:var(--rmono);font-size:.62rem;font-weight:500;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-faint);margin:0;
+}
+.rshot__note{
+  grid-column:1/-1;margin:6px 0 0;padding-top:16px;border-top:1px solid var(--rule);
+  font-family:var(--rsans);font-size:.84rem;line-height:1.6;
+  color:var(--ink-faint);max-width:58ch;
+}
+/* Inside a two-column split the lists have no room to sit side by side, so
+   they stack rather than pretend. */
+.rsplit .rtrack{grid-template-columns:1fr}
+@media(min-width:640px){.rsplit .rtrack{grid-template-columns:1fr 1fr}}
+.rsplit .rsteps{grid-template-columns:1fr}
+.rsplit .rnotes{grid-template-columns:1fr}
+.rsplit .rnotes > div{padding:20px 0}
+.rsplit .rnotes > div + div{border-top:1px solid var(--rule)}
+
+/* why hair: the report and the two-panel strip sit under the comparison */
+.rrow{display:grid;gap:clamp(20px,2.6vw,34px);justify-items:center;
+      margin-top:clamp(34px,4.4vw,60px)}
+.rrow .rshot--lead{width:min(330px,100%);justify-self:center}
+.rrow .rshot--wide{width:min(760px,100%)}
+
+/* ══ Sea Glass — htmapro.com/concepts/24 ══════════════════════════════════
+   IM Fell English (display/body) + IM Fell English SC (drop caps)
+   + Courier Prime (labels). Tokens copied from the concept verbatim. */
+.sg{background:hsl(var(--bg));color:hsl(var(--ink));font-family:'IM Fell English',Georgia,serif;min-height:100vh;overflow-x:hidden}
+.sg *{box-sizing:border-box}
+.sg .in{max-width:1040px;margin:0 auto;padding:0 32px;position:relative}
+.sg .mono{font-family:'Courier Prime',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+
+
+
+
+
+
+
+
+
+.sg .lead, .sg .link{display:block;width:100%;height:100px}
+.sg .lead path, .sg .link path{fill:none;stroke:hsl(var(--trail));stroke-width:2;stroke-dasharray:var(--dash);stroke-linecap:round;vector-effect:non-scaling-stroke}
+.sg .stop{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.sg figure{margin:0;justify-self:center;width:min(292px,100%);position:relative}
+.sg figure img{display:block;width:100%;border-radius:26px;box-shadow:0 0 0 1px hsl(var(--trail) / .35),0 30px 60px -28px hsl(var(--shade))}
+.sg .pin{position:absolute;z-index:1;top:-18px;left:50%;margin-left:-18px;width:36px;height:36px;border-radius:50%;background:hsl(var(--accent));color:hsl(var(--pin-ink));display:grid;place-items:center;font-family:'Courier Prime',monospace;font-size:12px;font-weight:700;box-shadow:0 0 0 6px hsl(var(--bg))}
+.sg .stop:nth-of-type(even) figure{order:2}
+.sg .txt{padding:0 8px 0 36px}
+.sg .stop:nth-of-type(even) .txt{padding:0 36px 0 8px}
+.sg .txt .mono{color:hsl(var(--accent));margin:0 0 14px}
+.sg h2{font-weight:400;font-size:clamp(34px,4vw,50px);line-height:1;margin:0 0 16px}
+.sg .body{font-size:19.5px;line-height:1.5;color:hsl(var(--mute));margin:0 0 22px}
+.sg .body::first-letter{font-family:'IM Fell English SC',serif;float:left;font-size:68px;line-height:.78;padding:6px 10px 0 0;color:hsl(var(--accent))}
+.sg ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;clear:both}
+.sg li{background:hsl(var(--panel));border-left:2px solid hsl(var(--accent));padding:11px 16px;font-style:italic;font-size:17.5px;line-height:1.38}
+.sg li b{display:block;font-family:'Courier Prime',monospace;font-style:normal;font-weight:400;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:hsl(var(--hi));margin-bottom:3px}
+.sg-close{margin-top:76px;border-top:1px solid hsl(var(--trail) / .4);padding:46px 0 120px}
+.sg-close .in{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.sg-close h2 em{color:hsl(var(--accent))}
+.sg-close p{font-size:18px;line-height:1.5;color:hsl(var(--mute));margin:0 0 16px}
+.sg-close small{display:block;font-style:italic;font-size:14px;line-height:1.5;color:hsl(var(--mute))}
+/* 24 Sea Glass — mist blue with sage and sea green */
+.sg-glass{--bg:200 38% 91%;--panel:0 0% 100%;--ink:205 65% 16%;--mute:205 28% 27%;--accent:160 42% 26%;--hi:160 42% 26%;--pin-ink:0 0% 100%;--trail:158 30% 42%;--shade:200 40% 30%;--dash:1 7;--open-bg:linear-gradient(180deg,hsl(201 40% 84%),hsl(200 38% 91%));--open-ink:205 65% 16%;--open-accent:160 42% 26%;--sun:158 34% 46%}
+.sg-glass figure img{box-shadow:0 0 0 9px hsl(0 0% 100%),0 0 0 10px hsl(var(--trail) / .3),0 34px 60px -26px hsl(var(--shade))}
+.sg-glass .pin{width:auto;min-width:52px;margin-left:-26px;padding:0 12px;height:30px;top:-24px;border-radius:15px}
+.sg-glass li{border-left:0;border-radius:10px}
+.sg-glass .lead path, .sg-glass .link path{stroke-width:3}
+@media(max-width:1023px){
+}
+@media(max-width:767px){.sg .in{padding:0 20px}
+
+
+.sg .lead, .sg .link{display:none}
+.sg .stop{grid-template-columns:1fr;gap:44px;padding-top:52px}
+.sg .stop figure, .sg .stop:nth-of-type(even) figure{order:2}
+.sg .txt, .sg .stop:nth-of-type(even) .txt{padding:0}
+
+
+.sg-close{margin-top:56px}
+.sg-close .in{grid-template-columns:1fr;gap:16px}}
+
+/* the hero keeps the house display face; only the deck is enlarged */
+.hero__copy p{font-size:clamp(1.16rem,1.62vw,1.42rem);line-height:1.55;
+ max-width:48ch;color:rgba(242,244,245,.92)}
+.hero__copy h1 em{font-style:italic;color:#A8D8C6}
+
+/* the closing band - the concept's footer treatment, with the form kept */
+.sg-close-band{display:grid;gap:clamp(28px,4vw,56px);align-items:start}
+@media(min-width:860px){.sg-close-band{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.sg-close-band .rh2 em{font-style:italic;color:#265E4C}
+.sg-close-band .rform{margin-top:clamp(20px,2.4vw,30px)}
 </style>
 </head>
 <body>
@@ -766,7 +886,7 @@ h2{font-size:clamp(1.75rem,3.3vw,3rem);margin:14px 0 0}
   </header>
 
   <div class="hero__copy">
-    <h1>Your hair-tissue mineral chart, kept in one place.</h1>
+    <h1>Your hair-tissue mineral chart, kept in <em>one place.</em></h1>
     <p>Your supplements, your symptoms and your test results in one place —
     so you can see what you have taken and when, ask about your chart, and
     keep the whole record in one place.</p>
@@ -889,11 +1009,11 @@ h2{font-size:clamp(1.75rem,3.3vw,3rem);margin:14px 0 0}
             <button class="tab tab--soon" type="button" role="tab" id="t-ask" aria-selected="false" disabled>
               <span class="tab__i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.796875 7.21875 14.8125 7.640625C14.625 7.453125 14.390625 7.3125 14.15625 7.21875L14.015625 6.1875C13.96875 6.046875 13.921875 6.0 13.78125 6.0H12.1875C12.09375 6.0 12.0 6.046875 12.0 6.1875L11.859375 7.21875C11.625 7.3125 11.390625 7.453125 11.203125 7.640625L10.171875 7.21875C10.078125 7.171875 9.984375 7.21875 9.9375 7.3125L9.140625 8.671875C9.09375 8.765625 9.140625 8.90625 9.1875 8.953125L10.03125 9.609375C10.03125 9.75 9.984375 9.890625 9.984375 9.984375C9.984375 10.125 10.03125 10.265625 10.03125 10.40625L9.1875 11.0625C9.09375 11.109375 9.09375 11.203125 9.140625 11.296875L9.9375 12.703125C9.984375 12.796875 10.078125 12.796875 10.171875 12.796875L11.203125 12.375C11.390625 12.5625 11.625 12.65625 11.859375 12.75L12.0 13.828125C12.0 13.921875 12.09375 14.015625 12.1875 14.015625H13.78125C13.921875 14.015625 13.96875 13.921875 14.015625 13.828125L14.15625 12.75C14.390625 12.65625 14.625 12.5625 14.8125 12.375L15.796875 12.796875C15.890625 12.796875 16.03125 12.796875 16.03125 12.703125L16.828125 11.296875C16.921875 11.203125 16.875 11.109375 16.78125 11.0625L15.984375 10.40625C15.984375 10.265625 15.984375 10.125 15.984375 9.984375C15.984375 9.84375 15.984375 9.75 15.984375 9.609375L16.828125 8.953125C16.921875 8.90625 16.921875 8.765625 16.875 8.671875L16.078125 7.3125C16.03125 7.21875 15.890625 7.171875 15.796875 7.21875ZM12.984375 11.4375C12.1875 11.4375 11.578125 10.78125 11.578125 9.984375C11.578125 9.1875 12.1875 8.578125 12.984375 8.578125C13.78125 8.578125 14.4375 9.1875 14.4375 9.984375C14.4375 10.78125 13.78125 11.4375 12.984375 11.4375ZM19.921875 9.046875C19.5 5.8125 16.6875 3.1875 13.40625 3.0C13.265625 3.0 13.125 3.0 12.984375 3.0C9.46875 3.0 6.5625 5.625 6.09375 9.0L4.171875 12.46875C3.75 13.125 4.21875 14.015625 5.015625 14.015625H6.0V15.984375C6.0 17.109375 6.890625 18.0 8.015625 18.0H9.0V21.0H15.984375V16.3125C18.609375 15.046875 20.34375 12.234375 19.921875 9.046875ZM14.90625 14.625 14.015625 15.046875V18.984375H11.015625V15.984375H8.015625V12.0H6.703125L8.015625 9.65625C8.203125 7.078125 10.359375 5.015625 12.984375 5.015625C15.75 5.015625 18.0 7.21875 18.0 9.984375C18.0 12.09375 16.6875 13.875 14.90625 14.625Z"/></svg></span><span class="tab__l">Ask</span>
             </button>
-            <button class="tab tab--soon" type="button" role="tab" id="t-life" aria-selected="false" disabled>
-              <span class="tab__i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.984375 6.0C9.984375 4.875 10.875 3.984375 12.0 3.984375C13.125 3.984375 14.015625 4.875 14.015625 6.0C14.015625 7.125 13.125 8.015625 12.0 8.015625C10.875 8.015625 9.984375 7.125 9.984375 6.0ZM21.0 15.984375V14.015625C18.75 14.015625 16.828125 13.03125 15.421875 11.296875L14.0625 9.703125C13.6875 9.28125 13.125 9.0 12.515625 9.0H11.484375C10.875 9.0 10.3125 9.28125 9.9375 9.703125L8.625 11.296875C7.171875 13.03125 5.25 14.015625 3.0 14.015625V15.984375C5.765625 15.984375 8.203125 14.8125 9.984375 12.75V15.0L6.140625 16.546875C5.4375 16.828125 5.015625 17.484375 5.015625 18.1875C5.015625 19.21875 5.8125 20.015625 6.796875 20.015625H9.0V19.5C9.0 18.140625 10.125 17.015625 11.484375 17.015625H14.484375C14.765625 17.015625 15.0 17.203125 15.0 17.484375C15.0 17.765625 14.765625 18.0 14.484375 18.0H11.484375C10.6875 18.0 9.984375 18.65625 9.984375 19.5V20.015625H17.203125C18.1875 20.015625 18.984375 19.21875 18.984375 18.1875C18.984375 17.484375 18.5625 16.828125 17.859375 16.546875L14.015625 15.0V12.75C15.796875 14.8125 18.234375 15.984375 21.0 15.984375Z"/></svg></span><span class="tab__l">Life</span>
-            </button>
             <button class="tab tab--soon" type="button" role="tab" id="t-plan" aria-selected="false" disabled>
-              <span class="tab__i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.984375 6.0V14.015625H18.984375V21.984375H21.0V2.015625C18.234375 2.015625 15.984375 4.21875 15.984375 6.0ZM11.015625 9.0H9.0V2.015625H6.984375V9.0H5.015625V2.015625H3.0V9.0C3.0 11.203125 4.78125 12.984375 6.984375 12.984375V21.984375H9.0V12.984375C11.203125 12.984375 12.984375 11.203125 12.984375 9.0V2.015625H11.015625V9.0Z"/></svg></span><span class="tab__l">Plan</span>
+              <span class="tab__i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.0 2.0h10.0a2.0 2.0 0 0 1 2.0 2.0v16.0a2.0 2.0 0 0 1 -2.0 2.0h-10.0a2.0 2.0 0 0 1 -2.0 -2.0v-16.0a2.0 2.0 0 0 1 2.0 -2.0zM8.5 7.0v2.0h7.0v-2.0h-7.0zM8.5 11.0v2.0h7.0v-2.0h-7.0zM8.5 15.0v2.0h4.5v-2.0h-4.5z"/></svg></span><span class="tab__l">Plan</span>
+            </button>
+            <button class="tab tab--soon" type="button" role="tab" id="t-learn" aria-selected="false" disabled>
+              <span class="tab__i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.0 2.5h9.0a2.5 2.5 0 0 1 2.5 2.5v15.0a2.5 2.5 0 0 1 -2.5 2.5h-9.0a1.0 1.0 0 0 1 -1.0 -1.0v-17.0a1.0 1.0 0 0 1 1.0 -1.0zM7.0 5.5v2.0h7.0v-2.0h-7.0zM7.0 9.5v2.0h7.0v-2.0h-7.0zM7.0 13.5v2.0h4.5v-2.0h-4.5z"/></svg></span><span class="tab__l">Learn</span>
             </button>
             <button class="tab" type="button" role="tab" id="t-progress" aria-controls="progress" aria-selected="false">
               <span class="tab__i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.0 3.984375V11.015625H5.15625L3.984375 12.1875V3.984375H15.0ZM15.984375 2.015625H3.0C2.4375 2.015625 2.015625 2.4375 2.015625 3.0V17.015625L6.0 12.984375H15.984375C16.546875 12.984375 17.015625 12.5625 17.015625 12.0V3.0C17.015625 2.4375 16.546875 2.015625 15.984375 2.015625ZM21.0 6.0H18.984375V15.0H6.0V17.015625C6.0 17.53125 6.46875 18.0 6.984375 18.0H18.0L21.984375 21.984375V6.984375C21.984375 6.46875 21.5625 6.0 21.0 6.0Z"/></svg></span><span class="tab__l">Group</span>
@@ -944,131 +1064,49 @@ h2{font-size:clamp(1.75rem,3.3vw,3rem);margin:14px 0 0}
   <!-- ── what it reads ──────────────────────────────────── -->
   
 <!-- ══ track — what it holds for you day to day ══════════════════ -->
-<section class="rsec rsec--paper" id="track">
-  <div class="rwrap">
-    <p class="reye">What it keeps track of</p>
-    <h2 class="rh2 rh2--wide">Your doses, your symptoms, your notes — <em>all in one place.</em></h2>
-
-    <ol class="rtracks rtrack">
-      <li>
-        <span class="rtrack__n">01</span>
-        <h3>Doses ticked off</h3>
-        <p>Your protocol for the day, with each dose logged as you take it and streaks to show you turning up.</p>
-      </li>
-      <li>
-        <span class="rtrack__n">02</span>
-        <h3>Symptoms logged</h3>
-        <p>A quick note when something changes, so you can see what moved and when — instead of trying to remember.</p>
-      </li>
-      <li>
-        <span class="rtrack__n">03</span>
-        <h3>Your own notes</h3>
-        <p>Anything worth remembering between appointments, written once and read back whenever you need it.</p>
-      </li>
-      <li>
-        <span class="rtrack__n">04</span>
-        <h3>Progress over time</h3>
-        <p>Retests laid side by side, so a change in your chart is something you can see rather than assume.</p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<!-- ══ ask — dictation, and what it already knows ════════════════ -->
-<section class="rsec rsec--card" id="ask">
-  <div class="rwrap">
-    <div class="rdoes">
-      <div class="rdoes__head">
-        <p class="reye">Ask</p>
-        <p class="rdoes__note">It already knows your chart, your doses and
-        what you have been logging. So the questions you actually want to ask
-        get an answer that is about you.</p>
-      </div>
-
-      <ol class="rsteps">
-        <li>
-          <span class="rnum">01</span>
-          <h3>Type or say it</h3>
-          <p>Dictate straight into the chat when you cannot be bothered to type, or write it out as normal.</p>
-        </li>
-        <li>
-          <span class="rnum">02</span>
-          <h3>Ask about your own results</h3>
-          <p>What a value outside the reference range on your chart means, why two numbers read oddly
-          together, what to mention at your next appointment.</p>
-        </li>
-        <li>
-          <span class="rnum">03</span>
-          <h3>Ask it mid-program</h3>
-          <p>Whether a question is about timing — the kind of question you would otherwise sit on all week.</p>
-        </li>
-        <li>
-          <span class="rnum">04</span>
-          <h3>Take it with you</h3>
-          <p>Send the report straight to your practitioner in one tap, or export the data wherever you keep it.</p>
-        </li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<!-- ══ program — the centre of the page, so it gets the statement ═ -->
-<section class="rsec rsec--warm" id="program">
-  <div class="rwrap">
-    <p class="reye">If you are already on a program</p>
-    <p class="rstatement">Bring it with you.<br><em>Keep the record in one place.</em></p>
-    <p class="rlede" style="margin-top:clamp(24px,3vw,38px)">
-    You do not have to start from a blank chart to get value out of this.
-    Enter what you are already taking and when you take it, and the app tracks
-    it against your results from day one.</p>
-    <dl class="rnotes">
-      <div><dt>What it is for</dt><dd>Making a program you are already on easier to keep, and easier to explain at your next appointment.</dd></div>
-      <div><dt>What it is not</dt><dd>It does not tell you to stop what your practitioner prescribed, and it does not replace them.</dd></div>
-      <div><dt>What it adds</dt><dd>A record you have been keeping anyway, held in one place, and a place to ask questions about what you have logged.</dd></div>
-    </dl>
-  </div>
-</section>
-
-<!-- ══ why hair — the one reasoning argument, kept intact ═════════ -->
-<section class="rsec rsec--sage" id="blood">
-  <div class="rwrap">
-    <p class="reye">Why hair</p>
-    <div class="rcompare">
-      <div class="rcompare__side">
-        <h3>Blood</h3>
-        <p class="rcompare__big">A moment</p>
-        <p>Accurate, cheap and fast. But it only catches what has changed in
-        the last few hours or days, so it is a snapshot rather than a trend.</p>
-      </div>
-      <div class="rcompare__side rcompare__side--hi">
-        <h3>Hair</h3>
-        <p class="rcompare__big">Three months</p>
-        <p>Records deposition as the hair grows, so a chart from three months
-        ago sits next to one from today. Harder to interpret — and useless
-        without someone who knows how to read it.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- ══ the eight screens — Sea Glass concept (concepts/24) ══ -->
+<div class="sg sg-glass">
+<div class="in">
+<svg class="lead" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 30 C14 30 25 44 25 96"></path></svg>
+<section class="stop"><figure><span class="pin"><span>01</span></span><img src="assets/full/full-today.webp" alt="Today screen in the htma.mobile app" loading="lazy"></figure><div class="txt"><p class="mono">Screen 01 · Today</p><h2>One check-in a day.</h2><p class="body">Open the app and the day is already laid out: your body systems across the top, the wins from this cycle, and a five-line check-in you tap through from 0 to 10.</p><ul><li><b>Body systems</b>Adrenals, Thyroid, Heart, Mind, Heavy Metals and Energy, each one tap away.</li><li><b>Wins</b>A plain note on what moved this cycle — or that nothing major did, so stay with the protocol.</li><li><b>Check-in</b>Energy, Mood, Sleep, Pain and Cravings roll into one wellness score: 74 of 100 here.</li></ul></div></section>
+<svg class="link" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M25 4 C25 62 75 38 75 96"></path></svg>
+<section class="stop"><figure><span class="pin"><span>02</span></span><img src="assets/full/full-report.webp" alt="Your Reports screen in the htma.mobile app" loading="lazy"></figure><div class="txt"><p class="mono">Screen 02 · Your Reports</p><h2>Every mineral against its range.</h2><p class="body">The latest panel opens with the date it was taken and how many minerals landed in range — 19 of 21 on this one. Each mineral gets its own line, its number, and its reference range printed beside it.</p><ul><li><b>Range bars</b>The marker shows where you sit; the band behind it shows where the range is.</li><li><b>Out of range</b>Selenium at 0.055 turns red against a range of 0.06 to 0.15.</li><li><b>Panel by panel</b>Step between panels from the top of the screen. This is panel 1 of 2.</li></ul></div></section>
+<svg class="link" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M25 4 C25 62 75 38 75 96"></path></svg>
+<section class="stop"><figure><span class="pin"><span>03</span></span><img src="assets/full/full-pattern.webp" alt="Development Program screen in the htma.mobile app" loading="lazy"></figure><div class="txt"><p class="mono">Screen 03 · Development Program</p><h2>Your pattern, told as a story.</h2><p class="body">Two panels in, the app says which phase you are in and what changed between them — in sentences, not a table.</p><ul><li><b>Current phase</b>Slow Oxidizer, across two panels from August 24 to November 23.</li><li><b>Pattern story</b>Index 46 of 100, then 55. Biggest shift: copper rose 53%.</li><li><b>Retest window</b>Counts the days since your last panel and opens at day 90.</li></ul></div></section>
+<svg class="link" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M25 4 C25 62 75 38 75 96"></path></svg>
+<section class="stop"><figure><span class="pin"><span>04</span></span><img src="assets/full/full-trends.webp" alt="Mineral Trends screen in the htma.mobile app" loading="lazy"></figure><div class="txt"><p class="mono">Screen 04 · Mineral Trends</p><h2>Follow each mineral from panel to panel.</h2><p class="body">Below the story, every mineral gets its own small chart: the number it started at, the number it moved to, and the ideal range shaded behind the line.</p><ul><li><b>Magnesium</b>6 to 7, against an ideal of 4–8 mg%.</li><li><b>Sodium, potassium</b>4 to 6 and 4 to 5 — both read against the same 4–8 mg% band.</li><li><b>Direction</b>A small arrow on each card shows which way the mineral moved.</li></ul></div></section>
+<svg class="link" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M25 4 C25 62 75 38 75 96"></path></svg>
+<section class="stop"><figure><span class="pin"><span>05</span></span><img src="assets/full/full-program.webp" alt="Ask screen in the htma.mobile app" loading="lazy"></figure><div class="txt"><p class="mono">Screen 05 · Ask</p><h2>Ask your data, not the internet.</h2><p class="body">The Ask tab opens with questions drawn from your own chart, so you don't need to know where to begin. Type one, or tap the microphone and say it.</p><ul><li><b>Suggested</b>“Why is my sodium/potassium ratio dropping?”</li><li><b>Suggested</b>“What does a high Ca/Mg mean for me?”</li><li><b>Grounded</b>Your minerals, your patterns, your trends — taken from your actual HTMA data.</li></ul></div></section>
+<svg class="link" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M25 4 C25 62 75 38 75 96"></path></svg>
+<section class="stop"><figure><span class="pin"><span>06</span></span><img src="assets/full/full-askhome.webp" alt="Before you ask screen in the htma.mobile app" loading="lazy"></figure><div class="txt"><p class="mono">Screen 06 · Before you ask</p><h2>You see what is sent before you send it.</h2><p class="body">Answering a question means part of your chart leaves the phone. Before the first one, the app spells out exactly what goes, who receives it, and why.</p><ul><li><b>What is sent</b>Your question, with your name, age, sex and mineral values.</li><li><b>Who receives it</b>MiniMax, the AI provider — only when you ask, and only to write your answer.</li><li><b>Your call</b>It is never sold, and the assistant can be switched off at any time.</li></ul></div></section>
+<svg class="link" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M25 4 C25 62 75 38 75 96"></path></svg>
+<section class="stop"><figure><span class="pin"><span>07</span></span><img src="assets/full/full-ask.webp" alt="One answer screen in the htma.mobile app" loading="lazy"></figure><div class="txt"><p class="mono">Screen 07 · One answer</p><h2>An answer that shows its arithmetic.</h2><p class="body">Ask for your Na/K ratio and the reply works it out in front of you — sodium 5.9 ÷ potassium 5.45 — then sets it beside the panel before.</p><ul><li><b>The number</b>Na/K 1.08 on the November 23 panel; 1.13 in August.</li><li><b>The reading</b>Below the framework's ideal of 2.5, named as Low Na/K — Low Vitality.</li><li><b>The caveat</b>It ends by sending you to your practitioner before you change anything.</li></ul></div></section>
+<svg class="link" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M25 4 C25 62 75 38 75 96"></path></svg>
+<section class="stop"><figure><span class="pin"><span>08</span></span><img src="assets/full/full-learn.webp" alt="Learn screen in the htma.mobile app" loading="lazy"></figure><div class="txt"><p class="mono">Screen 08 · Learn</p><h2>A reading order, not a pile of articles.</h2><p class="body">There are 111 articles across 8 categories, with a Getting Started path that puts the first twelve in the order they make sense.</p><ul><li><b>Step one</b>Understand your report. Without it, the protocol looks arbitrary.</li><li><b>First read</b>Introduction to Hair Tissue Mineral Analysis — what a hair test actually measures.</li><li><b>Start reading</b>12 articles in 4 steps, behind one button.</li></ul></div></section>
+</div>
+</div>
 
 <!-- ══ order + contact — the purchase folded into the close ══════ -->
 <section class="rsec rsec--paper rsec--last" id="contact">
   <div class="rwrap">
-    <p class="reye">Order a test &amp; contact</p>
-    <h2 class="rh2">Screening and record-keeping.<br>Not a diagnosis.</h2>
-
-    <div class="rcontact">
-      <p class="rlede">Every number on a mineral chart is a measurement, not a
-      verdict. For interpretation, talk to the practitioner you work with —
-      including whoever ordered your test. Ordering your own report takes a few minutes and about $199, and
-      nothing is shared without you sending it.</p>
-      <form class="rform" onsubmit="event.preventDefault()">
-        <label for="ct-em">Email</label>
-        <input id="ct-em" type="email" placeholder="you@example.com">
-        <label for="ct-ms">Message</label>
-        <textarea id="ct-ms" rows="3" placeholder="What happened?"></textarea>
-        <button type="submit">Send</button>
-      </form>
+    <div class="sg-close-band">
+      <div>
+        <p class="reye">Order a test &amp; contact</p>
+        <h2 class="rh2">Screening and record-keeping. <em>Not a diagnosis.</em></h2>
+      </div>
+      <div>
+        <p class="rlede">Every number on a mineral chart is a measurement, not a verdict. For
+        interpretation, talk to the practitioner you work with — including whoever ordered your
+        test. Ordering your own report takes a few minutes and about $199, and nothing is shared
+        without you sending it.</p>
+        <form class="rform" onsubmit="event.preventDefault()">
+          <label for="ct-em">Email</label>
+          <input id="ct-em" type="email" placeholder="you@example.com">
+          <label for="ct-ms">Message</label>
+          <textarea id="ct-ms" rows="3" placeholder="What happened?"></textarea>
+          <button type="submit">Send</button>
+        </form>
+      </div>
     </div>
   </div>
 </section>
