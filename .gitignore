@@ -1,2 +1,14 @@
 .DS_Store
 *.log
+
+# Local dev scratch from the Sea Glass redesign work (2026-11-27..29).
+# None of it is referenced by index.html; it is tooling and previews only.
+__pycache__/
+_preview/
+assets/shots/
+_slices.py
+check_fonts.py
+check_hero_parity.py
+extract_icons.py
+preview-restructure.html
+shot_sections.py
