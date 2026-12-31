@@ -95,17 +95,65 @@ h2{font-size:clamp(1.75rem,3.3vw,3rem);margin:14px 0 0}
 .hero > *:not(.hero__bg):not(.hero__veil){position:relative;z-index:2}
 
 .hero__nav{
-  display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding-block:22px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:28px;
 }
+.hero__nav .mark{font-size:1.45rem}
 .mark--onimage{color:#F2F4F5}
 .mark--onimage span{color:rgba(242,244,245,.7)}
+.hnav{display:flex;align-items:center;gap:34px}
 .hero__nav a{
   color:rgba(242,244,245,.88);text-decoration:none;
-  font-family:var(--label);font-size:13px;letter-spacing:.03em;
+  font-family:var(--label);font-size:clamp(15px,1.15vw,16.5px);letter-spacing:.02em;
   border-bottom:1px solid transparent;padding-block:5px;transition:color .18s,border-color .18s;
 }
 .hero__nav a:hover,.hero__nav a:focus-visible{color:#fff;border-bottom-color:rgba(242,244,245,.65)}
 .hero__nav a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hero__nav .hnav__cta{
+  display:inline-flex;align-items:center;min-height:48px;padding:0 20px;
+  color:#F2F4F5;border:1px solid rgba(242,244,245,.55);border-radius:2px;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.hero__nav .hnav__cta:hover,.hero__nav .hnav__cta:focus-visible{background:#F2F4F5;color:#141210;border-color:#F2F4F5}
+
+/* mobile menu button + full-screen sheet */
+.menu-btn{
+  display:none;align-items:center;min-height:44px;padding:0 16px;
+  background:transparent;color:#F2F4F5;border:1px solid rgba(242,244,245,.55);border-radius:2px;
+  font-family:var(--label);font-size:14px;letter-spacing:.04em;cursor:pointer;
+}
+.menu-btn:hover,.menu-btn:focus-visible{background:#F2F4F5;color:#141210;border-color:#F2F4F5}
+.menu-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.menu-sheet{
+  position:fixed;inset:0;z-index:80;background:var(--paper);color:var(--ink);
+  overflow-y:auto;display:flex;flex-direction:column;
+}
+.menu-sheet[hidden]{display:none}
+.menu-sheet .wrap{width:100%}
+.menu-sheet__head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:18px}
+.menu-sheet__head .mark{font-size:1.45rem;color:var(--ink)}
+.menu-sheet__head .menu-btn{display:inline-flex;color:var(--ink);border-color:var(--rule-strong)}
+.menu-sheet__head .menu-btn:hover,.menu-sheet__head .menu-btn:focus-visible{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.menu-sheet__nav{display:flex;flex-direction:column;margin-top:6px}
+.menu-sheet__nav a{
+  font-family:var(--label);font-size:18px;letter-spacing:.01em;color:var(--ink);
+  text-decoration:none;padding:16px 0;border-bottom:1px solid var(--rule);
+}
+.menu-sheet__nav a:first-child{border-top:1px solid var(--rule)}
+.menu-sheet__nav a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.menu-sheet__foot{display:flex;flex-direction:column;gap:14px;padding-top:24px;padding-bottom:44px}
+.menu-sheet__cta{
+  display:flex;align-items:center;justify-content:center;min-height:52px;
+  background:var(--ink);color:var(--paper);border-radius:2px;text-decoration:none;
+  font-family:var(--label);font-size:16px;letter-spacing:.02em;
+}
+.menu-sheet__cta:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.menu-sheet__note{
+  margin:0;font-family:var(--label);font-size:13px;line-height:1.55;color:var(--ink-soft);
+}
+.menu-sheet__note b{font-weight:600;color:var(--ink)}
+.menu-sheet__note a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:2px}
+.menu-sheet .stores{justify-content:flex-start}
+body.menu-open{overflow:hidden}
 
 .hero__copy{text-align:center;padding:clamp(26px,5vh,56px) var(--g) 0}
 .hero__copy h1{
@@ -416,6 +464,11 @@ h2{font-size:clamp(1.75rem,3.3vw,3rem);margin:14px 0 0}
   .section__head,.foot__legal{grid-template-columns:minmax(0,1fr)}
   .foot__legal p:last-child{text-align:left}
 }
+@media (max-width:920px){
+  .hero__nav{padding-block:20px}
+  .hnav{display:none}
+  .hero__nav .menu-btn{display:inline-flex}
+}
 @media (max-width:680px){
   .row{grid-template-columns:3rem minmax(0,1fr);row-gap:7px}
   .row p{grid-column:2}
@@ -423,7 +476,6 @@ h2{font-size:clamp(1.75rem,3.3vw,3rem);margin:14px 0 0}
   .facts{grid-template-columns:minmax(0,1fr);gap:16px}
   .m__head,.m__t tbody tr{grid-template-columns:2.2rem minmax(0,1fr) minmax(0,6.4rem)}
   .m__head span:nth-child(4),.m__t td:last-child{display:none}
-  .hero__nav a[data-optional]{display:none}
   .hero{padding-bottom:clamp(40px,10vw,80px)}
   .hero__device{transform:translateY(5%)}
 }
@@ -888,12 +940,14 @@ h2{font-size:clamp(1.75rem,3.3vw,3rem);margin:14px 0 0}
 
   <header class="hero__nav wrap">
     <a class="mark mark--onimage" href="/">HTMA <span>Mobile</span></a>
-    <nav aria-label="Primary">
-      <a href="#reads">Reads</a>
-      <a href="#does">What it does</a>
-      <a href="#contact">Contact</a>
-      <a href="https://htmapro.com" data-optional>Practitioner training</a>
+    <nav class="hnav" aria-label="Primary">
+      <a href="#screens">See the app</a>
+      <a href="https://htmapro.com/htma-pro">Learn HTMA</a>
+      <a href="https://htmapro.com/workwithluke">Work with Luke</a>
+      <a href="https://htmapro.com/contact">Contact</a>
+      <a class="hnav__cta" href="https://app.htma.mobile/">Open the app</a>
     </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet">Menu</button>
   </header>
 
   <div class="hero__copy">
@@ -1074,7 +1128,7 @@ h2{font-size:clamp(1.75rem,3.3vw,3rem);margin:14px 0 0}
   
 <!-- ══ track — what it holds for you day to day ══════════════════ -->
 <!-- ══ the eight screens — Sea Glass concept (concepts/24) ══ -->
-<div class="sg sg-glass">
+<div class="sg sg-glass" id="screens">
 <div class="in">
 <svg class="lead" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 30 C14 30 25 44 25 96"></path></svg>
 <section class="stop"><figure><span class="pin"><span>01</span></span><img src="assets/full/full-today.webp" alt="Today screen in the htma.mobile app" loading="lazy"></figure><div class="txt"><p class="mono">Screen 01 · Today</p><h2>One check-in a day.</h2><p class="body">Open the app and the day is already laid out: your body systems across the top, the wins from this cycle, and a five-line check-in you tap through from 0 to 10.</p><ul><li><b>Body systems</b>Adrenals, Thyroid, Heart, Mind, Heavy Metals and Energy, each one tap away.</li><li><b>Wins</b>A plain note on what moved this cycle — or that nothing major did, so stay with the protocol.</li><li><b>Check-in</b>Energy, Mood, Sleep, Pain and Cravings roll into one wellness score: 74 of 100 here.</li></ul></div></section>
@@ -1108,14 +1162,7 @@ h2{font-size:clamp(1.75rem,3.3vw,3rem);margin:14px 0 0}
         interpretation, talk to the practitioner you work with — including whoever ordered your
         test. Ordering your own report takes a few minutes and about $199, and nothing is shared
         without you sending it.</p>
-        <p class="rcontact-line">Email <a href="mailto:luke@htmapro.com">luke@htmapro.com</a> or call <a href="tel:+15304926503">+1 530 492 6503</a>.</p>
-        <form class="rform" onsubmit="event.preventDefault()">
-          <label for="ct-em">Email</label>
-          <input id="ct-em" type="email" placeholder="you@example.com">
-          <label for="ct-ms">Message</label>
-          <textarea id="ct-ms" rows="3" placeholder="What happened?"></textarea>
-          <button type="submit">Send</button>
-        </form>
+        <p class="rcontact-line">Email <a href="mailto:luke@htmapro.com">luke@htmapro.com</a>, call <a href="tel:+15304926503">+1 530 492 6503</a>, or use the <a href="https://htmapro.com/contact">contact form</a>.</p>
       </div>
     </div>
   </div>
@@ -1145,6 +1192,24 @@ h2{font-size:clamp(1.75rem,3.3vw,3rem);margin:14px 0 0}
     </div>
   </footer>
 
+</div>
+
+<!-- ── mobile menu sheet (opened by the Menu button under 920px) ── -->
+<div class="menu-sheet" id="menu-sheet" hidden>
+  <div class="wrap menu-sheet__head">
+    <a class="mark" href="/">HTMA <span>Mobile</span></a>
+    <button class="menu-btn" type="button" data-menu-close>Close</button>
+  </div>
+  <nav class="wrap menu-sheet__nav" aria-label="Mobile">
+    <a href="#screens">See the app</a>
+    <a href="https://htmapro.com/htma-pro">Learn HTMA</a>
+    <a href="https://htmapro.com/workwithluke">Work with Luke</a>
+    <a href="https://htmapro.com/contact">Contact</a>
+  </nav>
+  <div class="wrap menu-sheet__foot">
+    <a class="menu-sheet__cta" href="https://app.htma.mobile/">Open the app</a>
+    <p class="menu-sheet__note">On <b>iPhone</b>, open it in Safari and tap <b>Share</b>, then <b>Add&nbsp;to&nbsp;Home&nbsp;Screen</b>. On <b>Android</b>, <a href="https://play.google.com/store/apps/details?id=mobile.htma">get it on Google Play</a>.</p>
+  </div>
 </div>
 
 <script>
@@ -1291,6 +1356,34 @@ document.querySelectorAll('.store[data-store]').forEach(function (a) {
     if (a.getAttribute('aria-disabled') === 'true') e.preventDefault();
   });
 });
+
+/* Mobile top menu: the Menu button opens the full-screen sheet; closing
+   returns focus to the button. Links inside the sheet close it on tap. */
+(function () {
+  var btn = document.querySelector('.hero__nav .menu-btn');
+  var sheet = document.getElementById('menu-sheet');
+  if (!btn || !sheet) return;
+  function setOpen(open) {
+    if (open) {
+      sheet.hidden = false;
+      document.body.classList.add('menu-open');
+      btn.setAttribute('aria-expanded', 'true');
+      var first = sheet.querySelector('a, button');
+      if (first) first.focus();
+    } else {
+      sheet.hidden = true;
+      document.body.classList.remove('menu-open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  }
+  btn.addEventListener('click', function () { setOpen(sheet.hidden); });
+  sheet.addEventListener('click', function (e) {
+    if (e.target.closest('a') || e.target.closest('[data-menu-close]')) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !sheet.hidden) { setOpen(false); btn.focus(); }
+  });
+})();
 </script>
 
 </body>
